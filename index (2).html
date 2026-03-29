@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VELAR - Luxury Clothing</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:#0a0a0a;
+  color:#fff;
+  font-family:'Poppins',sans-serif;
+  overflow-x:hidden;
+}
+
+/* 🌊 PREMIUM BACKGROUND */
+.bg{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.06), transparent),
+    radial-gradient(circle at 80% 70%, rgba(255,255,255,0.04), transparent);
+  filter:blur(100px);
+  animation:flow 25s infinite alternate ease-in-out;
+  z-index:-1;
+}
+@keyframes flow{
+  0%{transform:translate(0,0);}
+  100%{transform:translate(-60px,40px);}
+}
+
+/* NAVBAR */
+nav{
+  position:fixed;
+  width:100%;
+  padding:20px 60px;
+  display:flex;
+  justify-content:space-between;
+  backdrop-filter:blur(10px);
+  background:rgba(0,0,0,0.4);
+  z-index:1000;
+}
+
+nav ul{
+  display:flex;
+  gap:30px;
+  list-style:none;
+}
+
+nav ul li{
+  cursor:pointer;
+  opacity:0.8;
+}
+nav ul li:hover{opacity:1;}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+}
+
+.hero h2{
+  font-size:70px;
+  font-family:'Playfair Display';
+}
+
+.btn{
+  margin-top:30px;
+  padding:12px 30px;
+  border:1px solid white;
+  background:transparent;
+  color:white;
+  cursor:pointer;
+  transition:0.4s;
+}
+.btn:hover{
+  background:white;
+  color:black;
+}
+
+/* SECTIONS */
+.section{
+  padding:100px 60px;
+}
+
+.section h2{
+  margin-bottom:40px;
+  font-family:'Playfair Display';
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+}
+
+/* CARD */
+.card{
+  position:relative;
+  overflow:hidden;
+  border-radius:12px;
+  animation:float 6s infinite ease-in-out;
+}
+
+.card:nth-child(even){
+  animation-delay:2s;
+}
+
+@keyframes float{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+  100%{transform:translateY(0);}
+}
+
+.card img{
+  width:100%;
+  height:350px;
+  object-fit:cover;
+  transition:0.6s;
+}
+
+.card:hover img{
+  transform:scale(1.1);
+  filter:brightness(0.7);
+}
+
+.card .info{
+  position:absolute;
+  bottom:20px;
+  left:20px;
+}
+
+.card span{opacity:0.7}
+
+/* SCROLL ANIMATION */
+.reveal{
+  opacity:0;
+  transform:translateY(40px);
+  transition:1s;
+}
+.reveal.active{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* FOOTER */
+footer{
+  padding:40px;
+  text-align:center;
+  opacity:0.5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<nav>
+  <h1>VELAR</h1>
+  <ul>
+    <li onclick="scrollToSection('home')">Home</li>
+    <li onclick="scrollToSection('tees')">T-Shirts</li>
+    <li onclick="scrollToSection('hoodies')">Hoodies</li>
+    <li onclick="scrollToSection('jackets')">Jackets</li>
+    <li onclick="scrollToSection('caps')">Caps</li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <h2>Minimal. Powerful.</h2>
+  <p>Luxury streetwear for the modern era</p>
+  <button class="btn" onclick="scrollToSection('tees')">Explore Collection</button>
+</section>
+
+<!-- TSHIRTS -->
+<section id="tees" class="section">
+  <h2 class="reveal">T-Shirts</h2>
+  <div class="grid">
+    <div class="card reveal">
+      <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38">
+      <div class="info"><h3>Black Oversized Tee</h3><span>₹999</span></div>
+    </div>
+    <div class="card reveal">
+      <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c">
+      <div class="info"><h3>White Minimal Tee</h3><span>₹1199</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOODIES -->
+<section id="hoodies" class="section">
+  <h2 class="reveal">Hoodies</h2>
+  <div class="grid">
+    <div class="card reveal">
+      <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f">
+      <div class="info"><h3>Urban Hoodie</h3><span>₹2499</span></div>
+    </div>
+    <div class="card reveal">
+      <img src="https://www.bonkerscorner.com/cdn/shop/files/FadedBlackHoodie_8.jpg?v=1773821821">
+      <div class="info"><h3>Black Hoodie</h3><span>₹2799</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- JACKETS -->
+<section id="jackets" class="section">
+  <h2 class="reveal">Jackets</h2>
+  <div class="grid">
+    <div class="card reveal">
+      <img src="https://www.litlookzstudio.com/cdn/shop/files/Old-Money-Classic-Jacket-4.webp?v=1731845415&width=3000">
+      <div class="info"><h3>Classic Jacket</h3><span>₹3999</span></div>
+    </div>
+    <div class="card reveal">
+      <img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3">
+      <div class="info"><h3>Denim Jacket</h3><span>₹4499</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPS -->
+<section id="caps" class="section">
+  <h2 class="reveal">Caps</h2>
+  <div class="grid">
+    <div class="card reveal">
+      <img src="https://i.etsystatic.com/38336231/r/il/773864/5276726184/il_600x600.5276726184_98fs.jpg">
+      <div class="info"><h3>Minimal Cap</h3><span>₹599</span></div>
+    </div>
+    <div class="card reveal">
+      <img src="https://i.pinimg.com/originals/86/2b/c3/862bc3ab58bacbe39666ae1cbf0bfca4.jpg">
+      <div class="info"><h3>Street Cap</h3><span>₹699</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 VELAR. All rights reserved.
+</footer>
+
+<script>
+
+// SCROLL FUNCTION
+function scrollToSection(id){
+  document.getElementById(id).scrollIntoView();
+}
+
+// SCROLL REVEAL
+function reveal(){
+  let reveals = document.querySelectorAll(".reveal");
+
+  reveals.forEach(el=>{
+    let windowHeight = window.innerHeight;
+    let elementTop = el.getBoundingClientRect().top;
+
+    if(elementTop < windowHeight - 100){
+      el.classList.add("active");
+    }
+  });
+}
+window.addEventListener("scroll", reveal);
+
+</script>
+
+</body>
+</html>
